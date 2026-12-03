@@ -188,6 +188,29 @@ footer .in{max-width:var(--max);margin:0 auto;padding:36px var(--pad) calc(32px 
 footer .lockup{color:#fff}
 footer a:hover{color:#fff}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
+#about{scroll-margin-top:58px}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,5vw,76px)}
+.about-grid h2,.project-dialog h2{font-family:var(--display);font-weight:700;letter-spacing:-.045em;line-height:1.05;font-size:clamp(32px,4.5vw,62px)}
+.about-grid p.sub{margin:0 0 22px}
+.nav{overflow:auto;justify-content:safe center}
+.nav a{font-size:clamp(32px,min(9vw,10svh),90px)}
+.nav__close,.project-dialog__close{min-height:44px;min-width:44px}
+.project-dialog{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:clamp(20px,5vw,44px);border:0;border-radius:24px;background:var(--paper);color:var(--ink)}
+.project-dialog::backdrop{background:rgba(10,18,48,.72)}
+body:has(.project-dialog[open]){overflow:hidden}
+.project-dialog__close{display:block;margin:-10px -8px 4px auto;font-size:.875rem;color:var(--muted)}
+.project-dialog h2{font-size:clamp(30px,7vw,48px)}
+.project-dialog__intro{margin:10px 0 24px;color:var(--muted)}
+.project-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project-form[hidden]{display:none}
+.project-form label{display:grid;gap:6px;font-size:.875rem;font-weight:600}
+.project-form__wide{grid-column:1/-1}
+.project-form input,.project-form textarea{width:100%;min-height:44px;border:1px solid #aeb8d0;border-radius:9px;padding:10px 12px;color:var(--ink);background:var(--mist);font:400 1rem var(--body)}
+.project-form textarea{resize:vertical}
+.project-form button:disabled{opacity:.65;cursor:wait}
+.project-form__status{margin-top:10px;font-size:.875rem}
+.project-form__status[data-error="true"]{color:#a41e32}
+@media(max-width:560px){.about-grid,.project-form{grid-template-columns:1fr}}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-portal')}catch(e){}</script>
 </head>
@@ -214,16 +237,17 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
     <svg viewBox="0 0 390 275" aria-hidden="true"><use href="#mark"/></svg>
     <span><b>TEKVIO</b><small>DIGITALS</small></span>
   </a>
-  <div class="bar-nav__links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#partners">Partners</a></div>
+  <div class="bar-nav__links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#partners">Partners</a><a href="#about">About Us</a></div>
   <div class="bar-nav__right">
-    <a class="pill" href="mailto:tekviodigitals@gmail.com">Start a project</a>
+    <button class="pill" type="button" data-project-open aria-haspopup="dialog">Start a Project</button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </nav>
 
 <div class="nav" id="nav" role="dialog" aria-label="Menu">
   <button class="nav__close" type="button">Close</button>
-  <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#partners">Partners</a><a href="#contact">Contact</a>
+  <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#partners">Partners</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+  <button class="btn btn--solid" type="button" data-project-open aria-haspopup="dialog">Start a Project</button>
 </div>
 
 <header class="portal" id="top">
@@ -332,6 +356,15 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
   </div>
 </section>
 
+<section class="statement wrap about-grid" id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About Us</h2>
+  <div>
+    <p class="sub">Tekvio Digitals is a digital studio that designs and builds websites, mobile apps, and AI automations for businesses and startups. We help teams turn an idea into a product or make an existing workflow easier to run.</p>
+    <p class="sub">We start with a conversation about your goals, share designs before we build, and work with you through launch.</p>
+    <button class="btn btn--solid" type="button" data-project-open aria-haspopup="dialog">Start a Project</button>
+  </div>
+</section>
+
 <section class="contact-cta" id="contact">
   <div class="wrap">
     <p>Have a project in mind? Write to us and we'll reply within one business day.</p>
@@ -345,10 +378,26 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 <footer>
   <div class="in">
     <a class="lockup" href="#top" aria-label="Tekvio Digitals — back to top"><svg viewBox="0 0 390 275" aria-hidden="true"><use href="#mark"/></svg><span><b>TEKVIO</b><small>DIGITALS</small></span></a>
-    <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#partners">Partners</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#partners">Partners</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav>
     <span>© 2026 Tekvio Digitals</span>
   </div>
 </footer>
+
+<dialog class="project-dialog" aria-labelledby="project-title" aria-describedby="project-intro">
+  <button class="project-dialog__close" type="button">Close</button>
+  <h2 id="project-title">Start a Project</h2>
+  <p class="project-dialog__intro" id="project-intro">Tell us what you’d like to build. We’ll use your contact details to follow up and arrange a meeting.</p>
+  <form class="project-form" action="/api/inquiries" method="post">
+    <label>Full name <input name="name" autocomplete="name" required maxlength="120" autofocus></label>
+    <label>Phone number <input name="phone" type="tel" autocomplete="tel" required maxlength="32"></label>
+    <label class="project-form__wide">Email address <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+    <label class="project-form__wide">What would you like to build?
+      <textarea name="purpose" rows="4" required maxlength="3000" placeholder="Tell us about your website, app, automation, or other idea."></textarea>
+    </label>
+    <div class="project-form__wide"><button class="btn btn--solid" type="submit">Send inquiry</button></div>
+  </form>
+  <p class="project-form__status" role="status"></p>
+</dialog>
 
 <script>
 (function(){
@@ -357,6 +406,46 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
   btn.addEventListener('click',function(){set(!nav.classList.contains('open'))});
   nav.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.nav__close'))set(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+
+  var dialog=document.querySelector('.project-dialog');
+  var form=dialog.querySelector('form');
+  var status=dialog.querySelector('[role="status"]');
+  var submit=form.querySelector('[type="submit"]');
+  var returnFocus;
+  document.querySelectorAll('[data-project-open]').forEach(function(trigger){
+    trigger.addEventListener('click',function(){
+      returnFocus=nav.contains(trigger)?btn:trigger;
+      set(false);
+      if(!submit.disabled){status.textContent='';form.hidden=false;}
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector('.project-dialog__close').addEventListener('click',function(){dialog.close()});
+  dialog.addEventListener('close',function(){returnFocus.focus()});
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    submit.disabled=true;
+    status.dataset.error='false';
+    status.textContent='Sending your inquiry…';
+    try {
+      var response=await fetch(form.action,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      var result=await response.json();
+      if(!response.ok)throw new Error(result.error);
+      form.reset();
+      if(dialog.open)dialog.querySelector('.project-dialog__close').focus();
+      form.hidden=true;
+      status.textContent='Thanks for reaching out. We’ll contact you to arrange a meeting.';
+    }catch(error){
+      status.dataset.error='true';
+      status.textContent=error instanceof SyntaxError?'Unable to send your inquiry. Please try again.':error.message==='Failed to fetch'?'Unable to connect. Check your connection and try again.':error.message;
+    }finally{
+      submit.disabled=false;
+    }
+  });
 
   var projs=document.querySelectorAll('.proj');
   if('IntersectionObserver' in window){

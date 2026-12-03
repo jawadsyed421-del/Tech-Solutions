@@ -1,0 +1,10 @@
+{
+  "name": "tekvio-digitals",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "dev": "node --use-system-ca --env-file-if-exists=.env local.mjs",
+    "build": "node -e \"const fs=require('node:fs'); fs.mkdirSync('dist',{recursive:true}); fs.copyFileSync('index.html','dist/index.html'); fs.cpSync('assets','dist/assets',{recursive:true})\""
+  }
+}

@@ -1,11 +1,12 @@
-FROM nginx:1.27-alpine
+FROM node:22-alpine
 
-# The site is static: one HTML file plus a logo.
-COPY index.html /usr/share/nginx/html/index.html
-COPY assets /usr/share/nginx/html/assets
+WORKDIR /app
+COPY package.json local.mjs index.html ./
+COPY api ./api
+COPY lib ./lib
+COPY assets ./assets
 
-# nginx fills in ${PORT} at start-up, so platforms that assign a port (Render, Railway, Fly) work.
-ENV PORT=80
-COPY nginx.conf.template /etc/nginx/templates/default.conf.template
-
-EXPOSE 80
+ENV HOST=0.0.0.0 PORT=8080
+USER node
+EXPOSE 8080
+CMD ["node", "local.mjs"]
